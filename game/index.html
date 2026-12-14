@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashen Banner Tactics — a turn-based tactics campaign</title>
+<meta name="description" content="Command six heroes through three battles: grid movement, terrain, skills, damage forecasts, enemy AI and levelling.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand"><span id="brand-flag">⚑</span><div>
+      <h1>ASHEN BANNER TACTICS</h1>
+      <div id="mapline">A turn-based tactics campaign in three battles</div>
+    </div></div>
+    <div id="turnorder-wrap">
+      <div id="turnorder-label">TURN ORDER · by Speed</div>
+      <div id="turnorder"></div>
+    </div>
+    <div id="meta">
+      <div id="roundbox">Round <b id="round">–</b></div>
+      <div id="goldbox">🪙 <b id="gold">0</b></div>
+      <div id="foebox">Foes <b id="foes">–</b></div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="768" height="576" aria-label="Battle grid"></canvas>
+      <div id="banner" class="hidden"></div>
+      <div id="objective"></div>
+    </section>
+
+    <aside id="panel">
+      <div id="unit-card"></div>
+      <div id="forecast" class="hidden"></div>
+      <div id="actions"></div>
+      <div id="controls">
+        <button id="btn-end" title="End this hero's turn (E)">⏭ End Turn</button>
+        <button id="btn-undo" title="Undo movement before acting">↩ Undo Move</button>
+        <button id="btn-potion" title="Drink a potion: +14 HP, uses the action">🧪 Potion</button>
+        <button id="btn-threat" title="Toggle total enemy threat (R)">🎯 Threat</button>
+        <button id="btn-help" title="How to play (H)">? Help</button>
+        <button id="btn-sound" title="Toggle sound (M)">🔊</button>
+      </div>
+      <div id="hint"></div>
+      <div id="log-wrap"><div id="log-title">BATTLE LOG</div><div id="log"></div></div>
+    </aside>
+  </main>
+
+  <footer id="footbar">
+    <span>🖱 Click a blue tile to move · hover a foe for the exact forecast · click red to strike</span>
+    <span>⌨ Arrows + Enter · E end turn · R threat · H help · M mute</span>
+  </footer>
+
+  <div id="overlay"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
